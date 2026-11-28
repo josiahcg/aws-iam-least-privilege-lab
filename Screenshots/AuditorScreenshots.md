@@ -7,6 +7,7 @@ Upload a file in app/:
 
 
 Delete a file in app/:
+<img width="959" height="470" alt="Screenshot 2026-11-28 233827" src="https://github.com/user-attachments/assets/81944908-3359-4e52-9c16-c6582e410198" />
 
 
 Open a file in reports/:
