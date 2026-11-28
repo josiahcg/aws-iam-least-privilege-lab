@@ -26,7 +26,7 @@ Create an S3 bucket with 2 folders (objects), and provide two users, an auditor 
 | Delete a file in reports/ | Denied | Denied | 
 
 ## Evidence 
-Screenshots from the Developer interacting with 'app/': [LabDeveloper](screenshots/DeveloperScreenshots.md)
+Screenshots from the Developer interacting with 'app/': (Screenshots/DeveloperScreenshots.md)
 
 
 
