@@ -1,12 +1,13 @@
-# aws-iam-least-privilege-lab
+# IAM Least Privilege Lab via AWS
 
 ## Goal
-Create an S3 bucket with 2 folders (objects), and provide two users, an auditor and a developer, the appropriate access and permissions to each one based on their role 
+Create an S3 bucket with 2 folders (objects), and provide two users, an auditor and a developer, the appropriate access and permissions to each one based on their role.
 
 
 ## Setup
-One private S3 bucket in eu-west-2, with Block Public Access on
-Two folders: `app/` and `reports/`, both containing a dummy text file 
+- One private S3 bucket in eu-west-2, with Block Public Access on.
+
+- Two folders: `app/` and `reports/`, both containing a dummy text file.
 
 | Group | User | Policy |
 |---|---|---|
@@ -23,4 +24,9 @@ Two folders: `app/` and `reports/`, both containing a dummy text file
 | Open a file in reports/ | Denied | Allowed | 
 | Upload a file in reports/ | Denied | Denied |  
 | Delete a file in reports/ | Denied | Denied | 
+
+## Evidence 
+Results from the Developer interacting with the app: 
+
+
 
