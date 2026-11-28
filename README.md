@@ -11,8 +11,8 @@ Create an S3 bucket with 2 folders (objects), and provide two users, an auditor 
 
 | Group | User | Policy |
 |---|---|---|
-| Developers | dev-james | [LabDeveloper](policies/LabDeveloper.json) |
-| Auditors | auditor-jonathan | [LabAuditor](policies/LabAuditor.json) |
+| Developers | dev-james | [Lab Developer](policies/LabDeveloper.json) |
+| Auditors | auditor-jonathan | [Lab Auditor](policies/LabAuditor.json) |
 
 
 ## Test results
@@ -26,7 +26,8 @@ Create an S3 bucket with 2 folders (objects), and provide two users, an auditor 
 | Delete a file in reports/ | Denied | Denied | 
 
 ## Evidence 
-Screenshots from the Developer interacting with 'app/': [DeveloperScreenshots](Screenshots/DeveloperScreenshots.md)
+- Screenshots navigating the S3 bucket as the Developer: [Developer Screenshots](Screenshots/DeveloperScreenshots.md)
+- Screenshots navigating the S3 bucket as the Auditor: [Auditor Screenshots](Screenshots/AuditorScreenshots.md)
 
 ## Observations 
 dev couldnt delete files they had uploaded themselves.
