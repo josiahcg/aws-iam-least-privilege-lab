@@ -28,5 +28,7 @@ Create an S3 bucket with 2 folders (objects), and provide two users, an auditor 
 ## Evidence 
 Screenshots from the Developer interacting with 'app/': [DeveloperScreenshots](Screenshots/DeveloperScreenshots.md)
 
+## Observations 
+dev couldnt delete files they had uploaded themselves.
 
 
