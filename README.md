@@ -11,8 +11,8 @@ Create an S3 bucket with 2 folders (objects), and provide two users, an auditor 
 
 | Group | User | Policy |
 |---|---|---|
-| Developers | dev-james | [Lab Developer](policies/LabDeveloper.json) |
-| Auditors | auditor-jonathan | [Lab Auditor](policies/LabAuditor.json) |
+| Developers | dev-james | [Lab Developer Policy Script](policies/LabDeveloper.json) |
+| Auditors | auditor-jonathan | [Lab Auditor Policy Script](policies/LabAuditor.json) |
 
 
 ## Test results
