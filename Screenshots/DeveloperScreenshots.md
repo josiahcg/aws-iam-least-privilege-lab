@@ -15,3 +15,7 @@ Upload a file in reports/:
 
 Delete a file in reports/:
 <img width="959" height="476" alt="Screenshot 2026-11-28 232409" src="https://github.com/user-attachments/assets/164b2312-f754-4a54-b810-88d82c1f3008" />
+
+Tightened least privilege restrictions no longer allowing the developer to list the contents in report/:
+<img width="959" height="473" alt="Screenshot 2026-11-29 180732" src="https://github.com/user-attachments/assets/04142c7c-2d05-4ee2-b8ca-e425346af17d" />
+
