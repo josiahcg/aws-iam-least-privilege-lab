@@ -27,7 +27,7 @@ Each policy is made up of statements that allow or deny actions on the S3 bucket
 | `ReadWriteApp` | `s3:GetObject` | Allows the developer to open files in `app/`. |
 | `ReadWriteApp` | `s3:PutObject` | Allows the developer to upload files to `app/`, including overwriting existing ones. |
 
-The developer cannot delete files because the policy does not allow `s3:DeleteObject`. This policy also lets the developer see what is inside `reports/`, which was refined later (see Observations and Refinements).
+The developer cannot delete files because the policy does not allow `s3:DeleteObject`. This policy also lets the developer see what is inside `reports/`, which was refined later (see Observations and refinements).
 
 ### Auditor ([policy](policies/LabAuditor.json))
 
@@ -40,7 +40,6 @@ The developer cannot delete files because the policy does not allow `s3:DeleteOb
 
 The auditor cannot upload files because the policy does not allow `s3:PutObject`.
 
-
 ## Test results
 | Test | Developer permission | Auditor permission |
 |---|---|---|
@@ -51,17 +50,18 @@ The auditor cannot upload files because the policy does not allow `s3:PutObject`
 | Upload a file in reports/ | Denied | Denied |  
 | Delete a file in reports/ | Denied | Denied | 
 
-## Evidence .
+## Evidence 
 - Screenshots navigating the S3 bucket as the Developer: [Developer Screenshots](Screenshots/DeveloperScreenshots.md)
 - Screenshots navigating the S3 bucket as the Auditor: [Auditor Screenshots](Screenshots/AuditorScreenshots.md)
 
-
-
-## Observations and Refinements
+## Observations and refinements
 - The original `ListLabBucket` statement allowed `s3:ListBucket` on the whole bucket, so the developer could list all of its contents.
 - To apply least privilege further, I split it into two statements with `s3:prefix` conditions. Listing `reports/` is now blocked by an implicit deny.
-- The [updated developer policy](policies/LabDeveloperUpdated.json) no longer lets the developer list the contents of `reports/`.
+- The [updated developer policy](policies/LabDeveloperUpdated.json) no longer lets the developer list the contents of `report/`.
 - The developer couldn't delete any files including ones they had uploaded, because the policy doesn't allow `s3:DeleteObject`.
 
+## Future improvements
+- Turn on S3 versioning so overwritten files can be recovered.
+- Use temporary credentials instead of IAM users.
 
 
