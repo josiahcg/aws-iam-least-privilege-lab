@@ -1,0 +1,41 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "ListBucketNames",
+            "Effect": "Allow",
+            "Action": "s3:ListAllMyBuckets",
+            "Resource": "*"
+        },
+        {
+            "Sid": "GetLabBucketLocation",
+            "Effect": "Allow",
+            "Action": "s3:GetBucketLocation",
+            "Resource": "arn:aws:s3:::cloudsec-lab-jcg-1"
+        },
+        {
+            "Sid": "ListBucketRoot",
+            "Effect": "Allow",
+            "Action": "s3:ListBucket",
+            "Resource": "arn:aws:s3:::cloudsec-lab-jcg-1",
+            "Condition": {
+                "StringEquals": { "s3:prefix": ["", "app/"], "s3:delimiter": "/" }
+            }
+        },
+        {
+            "Sid": "ListAppFolder",
+            "Effect": "Allow",
+            "Action": "s3:ListBucket",
+            "Resource": "arn:aws:s3:::cloudsec-lab-jcg-1",
+            "Condition": {
+                "StringLike": { "s3:prefix": "app/*" }
+            }
+        },
+        {
+            "Sid": "ReadWriteApp",
+            "Effect": "Allow",
+            "Action": ["s3:GetObject", "s3:PutObject"],
+            "Resource": "arn:aws:s3:::cloudsec-lab-jcg-1/app/*"
+        }
+    ]
+}
