@@ -25,11 +25,14 @@ Create an S3 bucket with 2 folders (objects), and provide two users, an auditor 
 | Upload a file in reports/ | Denied | Denied |  
 | Delete a file in reports/ | Denied | Denied | 
 
-## Evidence 
+## Evidence .
 - Screenshots navigating the S3 bucket as the Developer: [Developer Screenshots](Screenshots/DeveloperScreenshots.md)
 - Screenshots navigating the S3 bucket as the Auditor: [Auditor Screenshots](Screenshots/AuditorScreenshots.md)
 
-## Observations 
-dev couldnt delete files they had uploaded themselves.
+## Observations and Refinements 
+- 's3:ListLabBucket' allows for the entire content of the bucket to be listed for the developer.
+- To further implement the principle of least privilege, access to this list was denied with implicit deny. This was achieved by splitting the s3:ListLabBucket into two parts with their own conditions 
+- The updated policy script is shown [here](policies/LabDeveloperUpdated.json)
+- The developer no longer has access to the listing of contents within report/.
 
 
