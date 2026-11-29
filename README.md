@@ -14,6 +14,32 @@ Create an S3 bucket with 2 folders (objects), and provide two users, an auditor 
 | Developers | dev-james | [Lab Developer Policy Script](policies/LabDeveloper.json) |
 | Auditors | auditor-jonathan | [Lab Auditor Policy Script](policies/LabAuditor.json) |
 
+## Policy breakdown
+
+Each policy is made up of statements that allow or deny actions on the S3 bucket. If an action is not allowed, it is denied by default (implicit deny). Using `/app/*` limits a permission to the files in `app/`, while `/*` covers all files in the bucket.
+
+### Developer ([first policy](policies/LabDeveloper.json))
+
+| Statement | Action | What it does |
+|---|---|---|
+| `ConsoleNavigation` | `s3:ListAllMyBuckets`, `s3:GetBucketLocation` | Allows the developer to see the list of buckets and their regions. |
+| `ListLabBucket` | `s3:ListBucket` | Allows the developer to see all contents of the lab bucket. |
+| `ReadWriteApp` | `s3:GetObject` | Allows the developer to open files in `app/`. |
+| `ReadWriteApp` | `s3:PutObject` | Allows the developer to upload files to `app/`, including overwriting existing ones. |
+
+The developer cannot delete files because the policy does not allow `s3:DeleteObject`. This policy also lets the developer see what is inside `reports/`, which was refined later (see Observations and Refinements).
+
+### Auditor ([policy](policies/LabAuditor.json))
+
+| Statement | Action | What it does |
+|---|---|---|
+| `AuditorFindBuckets` | `s3:ListAllMyBuckets`, `s3:GetBucketLocation` | Allows the auditor to see the list of buckets and their regions. |
+| `AuditorListBucket` | `s3:ListBucket` | Allows the auditor to see all contents of the lab bucket. |
+| `AuditorReadAllFiles` | `s3:GetObject` | Allows the auditor to open any file in the lab bucket. |
+| `AuditorNeverDeletes` | `s3:DeleteObject` (Deny) | Denies deleting files, even if another policy allows it. |
+
+The auditor cannot upload files because the policy does not allow `s3:PutObject`.
+
 
 ## Test results
 | Test | Developer permission | Auditor permission |
@@ -29,10 +55,13 @@ Create an S3 bucket with 2 folders (objects), and provide two users, an auditor 
 - Screenshots navigating the S3 bucket as the Developer: [Developer Screenshots](Screenshots/DeveloperScreenshots.md)
 - Screenshots navigating the S3 bucket as the Auditor: [Auditor Screenshots](Screenshots/AuditorScreenshots.md)
 
-## Observations and Refinements 
-- 's3:ListLabBucket' allows for the entire content of the bucket to be listed for the developer.
-- To further implement the principle of least privilege, access to this list was denied with implicit deny. This was achieved by splitting the s3:ListLabBucket into two parts with their own conditions 
-- The updated policy script is shown [here](policies/LabDeveloperUpdated.json)
-- The developer no longer has access to the listing of contents within report/.
+
+
+## Observations and Refinements
+- The original `ListLabBucket` statement allowed `s3:ListBucket` on the whole bucket, so the developer could list all of its contents.
+- To apply least privilege further, I split it into two statements with `s3:prefix` conditions. Listing `reports/` is now blocked by an implicit deny.
+- The [updated developer policy](policies/LabDeveloperUpdated.json) no longer lets the developer list the contents of `reports/`.
+- The developer couldn't delete any files including ones they had uploaded, because the policy doesn't allow `s3:DeleteObject`.
+
 
 
